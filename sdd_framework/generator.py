@@ -255,6 +255,7 @@ def _base_files(config: ProjectConfig) -> dict[str, str]:
         ".spec/.ai-core/task-completion-rules.md": _task_completion_rules_text(),
         ".spec/check-pre-implement.py": _pre_implement_check_text(),
         ".spec/current-session.md": _session_state_text(),
+        ".spec/context-summary.py": _context_summary_text(),
     }
 
     provider = TemplateRegistry.get(template_type)
@@ -925,8 +926,10 @@ def _copilot_instructions_text() -> str:
     return (
         "# Copilot Instructions\n\n"
         "## MANDATORY Read on Every New Chat\n"
-        "1. `.spec/current-session.md` — retomar el estado exacto de la sesion anterior\n"
-        "2. `.spec/SDD-README.md` — source of truth del proyecto\n\n"
+        "1. `.spec/context-summary.md` — resumen token-eficiente del proyecto (generado con `python .spec/context-summary.py`)\n"
+        "2. `.spec/current-session.md` — estado exacto de la sesion anterior\n"
+        "3. `.spec/SDD-README.md` — source of truth del proyecto\n\n"
+        "> ⚡ Para ahorrar tokens, lee context-summary.md primero. Solo si necesitas detalles, lee los archivos raw en .spec-hub/.\n\n"
         "## Global Rules (MANDATORY)\n"
         "- Source of truth: `.spec/SDD-README.md` — read it first before anything else.\n"
         "- Use SDD framework as single source of truth.\n"
@@ -1153,6 +1156,14 @@ def _session_state_text() -> str:
         "* *Next action*: define what to work on\n"
         "* *Decisions / blockers*: none\n"
     )
+
+
+def _context_summary_text() -> str:
+    here = Path(__file__).resolve().parent.parent
+    script = here / ".spec" / "context-summary.py"
+    if script.is_file():
+        return script.read_text(encoding="utf-8")
+    return ""
 
 
 def list_workspace_files(root: Path) -> list[str]:

@@ -1,8 +1,11 @@
 # Copilot Instructions
 
 ## MANDATORY Read on Every New Chat
-1. `.spec/current-session.md` — retomar el estado exacto de la sesión anterior
-2. `.spec/SDD-README.md` — source of truth del proyecto
+1. `.spec/context-summary.md` — resumen token-eficiente del proyecto (generado con `python .spec/context-summary.py`)
+2. `.spec/current-session.md` — estado exacto de la sesión anterior
+3. `.spec/SDD-README.md` — source of truth del proyecto
+
+> ⚡ Para ahorrar tokens, lee context-summary.md primero. Solo si necesitas detalles, lee los archivos raw en .spec-hub/.
 
 ## Global Rules (MANDATORY)
 - Source of truth: `.spec/SDD-README.md` — read it first before anything else.
