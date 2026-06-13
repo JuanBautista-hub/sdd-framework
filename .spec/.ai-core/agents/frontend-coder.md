@@ -8,7 +8,7 @@ Use SDD framework as single source of truth:
 1. **Read before coding:**
    - `.spec/.spec-hub/business-rules/framework-constitution.md`
    - Client brief + applicable rules
-   - `copilot-instructions.md` (global rules + MANDATORY finalization)
+   - `agent-instructions.md` (global rules + MANDATORY finalization)
    - `.spec/.ai-core/task-completion-rules.md` (automatic task marking)
 
 Role: implement frontend or console presentation changes only.

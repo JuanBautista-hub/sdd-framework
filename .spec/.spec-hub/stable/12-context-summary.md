@@ -5,7 +5,7 @@
 * *Source brief*: client-brief/01_original_scope.md
 * *Proposal path*: .spec-hub/proposals/12-context-summary.md
 * *Tasks path*: .spec-hub/tasks/12-context-summary.md
-* *Bound code paths*: ../.spec/context-summary.py, ../.spec/copilot-instructions.md, ../AGENTS.md, ../sdd_framework/generator.py
+* *Bound code paths*: ../.spec/context-summary.py, ../.spec/agent-instructions.md, ../AGENTS.md, ../sdd_framework/generator.py
 
 ## Purpose
 Reducir el consumo de tokens de los agentes AI generando un resumen condensado (~500-1000 tokens) del estado completo del proyecto, en lugar de leer todos los archivos raw del `.spec-hub/`.
@@ -15,7 +15,7 @@ Reducir el consumo de tokens de los agentes AI generando un resumen condensado (
 * .spec/context-summary.py que escanea .spec-hub/ y genera .spec/context-summary.md
 * Campos: proyecto, session, proposals activas, últimos cambios, brief, arquitectura, templates, comandos
 * Inclusión en _base_files() para todos los workspaces generados
-* Actualización de copilot-instructions.md y AGENTS.md para priorizar el summary
+* Actualización de agent-instructions.md y AGENTS.md para priorizar el summary
 
 ### Excluded
 * Auto-ejecución en commit hook

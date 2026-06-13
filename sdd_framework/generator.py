@@ -251,7 +251,7 @@ def _base_files(config: ProjectConfig) -> dict[str, str]:
         ".ai-core/frontend-coder.md": _frontend_coder_text(config),
         ".ai-core/frontend-tools.json": _frontend_tools_json(config),
         ".spec/SDD-README.md": _readme_text(config),
-        "copilot-instructions.md": _copilot_instructions_text(),
+        "agent-instructions.md": _agent_instructions_text(),
         ".spec/.ai-core/task-completion-rules.md": _task_completion_rules_text(),
         ".spec/check-pre-implement.py": _pre_implement_check_text(),
         ".spec/current-session.md": _session_state_text(),
@@ -751,10 +751,14 @@ def _pm_agent_text(config: ProjectConfig) -> str:
         "## ⚠️ FRAMEWORK RULES (MANDATORY FOR ALL AGENTS)\n"
         "Use SDD framework as single source of truth:\n\n"
         "1. **Read before coding:**\n"
+        "   - `.spec/context-summary.md` (token-efficient project state)\n"
+        "   - `.spec/current-session.md` (session handoff)\n"
         "   - `.spec/.spec-hub/business-rules/framework-constitution.md`\n"
         "   - Client brief + applicable rules\n"
-        "   - `copilot-instructions.md` (global rules + MANDATORY finalization)\n"
+        "   - `agent-instructions.md` (global rules + MANDATORY finalization)\n"
         "   - `.spec/.ai-core/task-completion-rules.md` (automatic task marking)\n\n"
+        "2. **Before implementing:** run `python .spec/check-pre-implement.py` and fix any violations\n"
+        "3. **After completing a session:** update `.spec/current-session.md` with new state\n\n"
         "You are the gatekeeper. Read `.spec-hub/architecture/framework-architecture.md` first, then `.spec-hub/business-rules/framework-constitution.md` before making decisions.\n"
         "Read `.spec-hub/business-rules/framework-commands.md` when a command is requested.\n"
         "On every new chat or fresh task, re-read the global architecture, constitution, commands, and the relevant demo architecture before touching code.\n"
@@ -775,10 +779,14 @@ def _agent_pm_text(config: ProjectConfig) -> str:
         "## ⚠️ FRAMEWORK RULES (MANDATORY FOR ALL AGENTS)\n"
         "Use SDD framework as single source of truth:\n\n"
         "1. **Read before coding:**\n"
+        "   - `.spec/context-summary.md` (token-efficient project state)\n"
+        "   - `.spec/current-session.md` (session handoff)\n"
         "   - `.spec/.spec-hub/business-rules/framework-constitution.md`\n"
         "   - Client brief + applicable rules\n"
-        "   - `copilot-instructions.md` (global rules + MANDATORY finalization)\n"
+        "   - `agent-instructions.md` (global rules + MANDATORY finalization)\n"
         "   - `.spec/.ai-core/task-completion-rules.md` (automatic task marking)\n\n"
+        "2. **Before implementing:** run `python .spec/check-pre-implement.py` and fix any violations\n"
+        "3. **After completing a session:** update `.spec/current-session.md` with new state\n\n"
         "Role: govern scope, sequencing, and command flow.\n\n"
         "Reads first:\n"
         "- `.spec-hub/architecture/framework-architecture.md`\n"
@@ -829,7 +837,7 @@ def _agent_backend_text(config: ProjectConfig) -> str:
         "1. **Read before coding:**\n"
         "   - `.spec/.spec-hub/business-rules/framework-constitution.md`\n"
         "   - Client brief + applicable rules\n"
-        "   - `copilot-instructions.md` (global rules + MANDATORY finalization)\n"
+        "   - `agent-instructions.md` (global rules + MANDATORY finalization)\n"
         "   - `.spec/.ai-core/task-completion-rules.md` (automatic task marking)\n\n"
         "Role: implement backend changes only.\n\n"
         "Reads first:\n"
@@ -876,7 +884,7 @@ def _agent_frontend_text(config: ProjectConfig) -> str:
         "1. **Read before coding:**\n"
         "   - `.spec/.spec-hub/business-rules/framework-constitution.md`\n"
         "   - Client brief + applicable rules\n"
-        "   - `copilot-instructions.md` (global rules + MANDATORY finalization)\n"
+        "   - `agent-instructions.md` (global rules + MANDATORY finalization)\n"
         "   - `.spec/.ai-core/task-completion-rules.md` (automatic task marking)\n\n"
         "Role: implement frontend or console presentation changes only.\n\n"
         "Reads first:\n"
@@ -922,9 +930,9 @@ def _pattern_guidance_text() -> str:
     )
 
 
-def _copilot_instructions_text() -> str:
+def _agent_instructions_text() -> str:
     return (
-        "# Copilot Instructions\n\n"
+        "# Agent Instructions\n\n"
         "## MANDATORY Read on Every New Chat\n"
         "1. `.spec/context-summary.md` — resumen token-eficiente del proyecto (generado con `python .spec/context-summary.py`)\n"
         "2. `.spec/current-session.md` — estado exacto de la sesion anterior\n"
@@ -999,6 +1007,8 @@ def _backend_coder_text(config: ProjectConfig) -> str:
         "Follow the framework constitution before implementing any backend change.\n"
         "Do not create a backend module unless the proposal and tasks already exist.\n"
         "Prefer the stack generator or scaffold command first, then edit only the delta.\n"
+        "**Before implementing:** run `python .spec/check-pre-implement.py` and fix any violations.\n"
+        "**After session:** update `.spec/current-session.md` with new state.\n"
         f"{_pattern_guidance_text()}"
         "Only use analyzer_errors.log for syntax debugging.\n"
         "Workflow: read architecture, verify scope, implement delta, then run the project tool.\n"
@@ -1042,6 +1052,8 @@ def _frontend_coder_text(config: ProjectConfig) -> str:
         "Follow the framework constitution before implementing any frontend change.\n"
         "Do not create a frontend module unless the proposal and tasks already exist.\n"
         "Prefer the stack generator or scaffold command first, then edit only the delta.\n"
+        "**Before implementing:** run `python .spec/check-pre-implement.py` and fix any violations.\n"
+        "**After session:** update `.spec/current-session.md` with new state.\n"
         f"{_pattern_guidance_text()}"
         "Only use analyzer_errors.log for syntax debugging.\n"
         "Workflow: read architecture, verify scope, implement delta, then run the project tool.\n"
