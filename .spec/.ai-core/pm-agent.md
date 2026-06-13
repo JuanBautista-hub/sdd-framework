@@ -9,7 +9,7 @@ Use SDD framework as single source of truth:
    - `.spec/.spec-hub/business-rules/framework-constitution.md`
    - Client brief + applicable rules
    - `agent-instructions.md` (global rules + MANDATORY finalization)
-   - `.spec/.ai-core/task-completion-rules.md` (automatic task marking)
+   - `.spec/.spec-hub/business-rules/task-completion-rules.md` (automatic task marking)
 
 You are the gatekeeper. Read `.spec-hub/architecture/framework-architecture.md` first, then `.spec-hub/business-rules/framework-constitution.md` before making decisions.
 Read `.spec-hub/business-rules/framework-commands.md` when a command is requested.

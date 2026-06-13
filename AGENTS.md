@@ -1,6 +1,6 @@
 # SDD Framework — AGENTS.md
 
-## ⚠️ FRAMEWORK RULES (MANDATORY FOR ALL AGENTS) con las reglas de lectura obligatoria: .spec/context-summary.md (token-efficient project state), .spec/current-session.md (session handoff), .spec/.spec-hub/business-rules/framework-constitution.md, Client brief, agent-instructions.md (global rules + MANDATORY finalization) y .spec/.ai-core/task-completion-rules.md (automatic task marking).
+## ⚠️ FRAMEWORK RULES (MANDATORY FOR ALL AGENTS) con las reglas de lectura obligatoria: .spec/context-summary.md (token-efficient project state), .spec/current-session.md (session handoff), .spec/.spec-hub/business-rules/framework-constitution.md, Client brief, agent-instructions.md (global rules + MANDATORY finalization) y .spec/.spec-hub/business-rules/task-completion-rules.md (automatic task marking).
 ## Project layout
 
 ```

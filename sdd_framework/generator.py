@@ -252,7 +252,7 @@ def _base_files(config: ProjectConfig) -> dict[str, str]:
         ".ai-core/frontend-tools.json": _frontend_tools_json(config),
         ".spec/SDD-README.md": _readme_text(config),
         "agent-instructions.md": _agent_instructions_text(),
-        ".spec/.ai-core/task-completion-rules.md": _task_completion_rules_text(),
+        ".spec/.spec-hub/business-rules/task-completion-rules.md": _task_completion_rules_text(),
         ".spec/check-pre-implement.py": _pre_implement_check_text(),
         ".spec/current-session.md": _session_state_text(),
         ".spec/context-summary.py": _context_summary_text(),
@@ -756,7 +756,7 @@ def _pm_agent_text(config: ProjectConfig) -> str:
         "   - `.spec/.spec-hub/business-rules/framework-constitution.md`\n"
         "   - Client brief + applicable rules\n"
         "   - `agent-instructions.md` (global rules + MANDATORY finalization)\n"
-        "   - `.spec/.ai-core/task-completion-rules.md` (automatic task marking)\n\n"
+        "   - `.spec/.spec-hub/business-rules/task-completion-rules.md` (automatic task marking)\n\n"
         "2. **Before implementing:** run `python .spec/check-pre-implement.py` and fix any violations\n"
         "3. **After completing a session:** update `.spec/current-session.md` with new state\n\n"
         "You are the gatekeeper. Read `.spec-hub/architecture/framework-architecture.md` first, then `.spec-hub/business-rules/framework-constitution.md` before making decisions.\n"
@@ -784,7 +784,7 @@ def _agent_pm_text(config: ProjectConfig) -> str:
         "   - `.spec/.spec-hub/business-rules/framework-constitution.md`\n"
         "   - Client brief + applicable rules\n"
         "   - `agent-instructions.md` (global rules + MANDATORY finalization)\n"
-        "   - `.spec/.ai-core/task-completion-rules.md` (automatic task marking)\n\n"
+        "   - `.spec/.spec-hub/business-rules/task-completion-rules.md` (automatic task marking)\n\n"
         "2. **Before implementing:** run `python .spec/check-pre-implement.py` and fix any violations\n"
         "3. **After completing a session:** update `.spec/current-session.md` with new state\n\n"
         "Role: govern scope, sequencing, and command flow.\n\n"
@@ -838,7 +838,7 @@ def _agent_backend_text(config: ProjectConfig) -> str:
         "   - `.spec/.spec-hub/business-rules/framework-constitution.md`\n"
         "   - Client brief + applicable rules\n"
         "   - `agent-instructions.md` (global rules + MANDATORY finalization)\n"
-        "   - `.spec/.ai-core/task-completion-rules.md` (automatic task marking)\n\n"
+        "   - `.spec/.spec-hub/business-rules/task-completion-rules.md` (automatic task marking)\n\n"
         "Role: implement backend changes only.\n\n"
         "Reads first:\n"
         "- `.spec-hub/architecture/framework-architecture.md`\n"
@@ -885,7 +885,7 @@ def _agent_frontend_text(config: ProjectConfig) -> str:
         "   - `.spec/.spec-hub/business-rules/framework-constitution.md`\n"
         "   - Client brief + applicable rules\n"
         "   - `agent-instructions.md` (global rules + MANDATORY finalization)\n"
-        "   - `.spec/.ai-core/task-completion-rules.md` (automatic task marking)\n\n"
+        "   - `.spec/.spec-hub/business-rules/task-completion-rules.md` (automatic task marking)\n\n"
         "Role: implement frontend or console presentation changes only.\n\n"
         "Reads first:\n"
         "- `.spec-hub/architecture/framework-architecture.md`\n"
