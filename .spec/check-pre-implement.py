@@ -15,20 +15,25 @@ import sys
 from pathlib import Path
 
 
-_CHANGE_ID_RE = re.compile(r'^\*\s*\*Change\s*ID\*:\s*([a-z0-9]+(?:-[a-z0-9]+)*)\s*$', re.IGNORECASE)
+_CHANGE_ID_RE = re.compile(r'^\*\s*\*Change\s*IDs?\*:\s*(.+?)\s*$', re.IGNORECASE)
 _STATUS_RE = re.compile(r'^\*\s*\*Status\*:\s*(.+?)\s*$', re.IGNORECASE)
 
 
-def _parse_meta(text: str) -> dict[str, str]:
-    meta: dict[str, str] = {}
+def _parse_change_ids(text: str) -> list[str]:
     for line in text.splitlines():
         m = _CHANGE_ID_RE.match(line)
         if m:
-            meta["change_id"] = m.group(1)
+            raw = m.group(1)
+            return [cid.strip() for cid in re.split(r'[,;]\s*', raw) if cid.strip()]
+    return []
+
+
+def _parse_status(text: str) -> str:
+    for line in text.splitlines():
         m = _STATUS_RE.match(line)
         if m:
-            meta["status"] = m.group(1).strip().lower()
-    return meta
+            return m.group(1).strip().lower()
+    return ""
 
 
 def _load_docs(directory: Path) -> dict[str, dict[str, str]]:
@@ -38,9 +43,12 @@ def _load_docs(directory: Path) -> dict[str, dict[str, str]]:
     for f in sorted(directory.iterdir()):
         if f.suffix == ".md" and f.name != "README.md" and f.name != ".gitkeep":
             text = f.read_text(encoding="utf-8", errors="replace")
-            meta = _parse_meta(text)
-            if "change_id" in meta:
-                docs[meta["change_id"]] = meta
+            cids = _parse_change_ids(text)
+            status = _parse_status(text)
+            if cids:
+                meta = {"status": status, "file": f.name}
+                for cid in cids:
+                    docs[cid] = meta
     return docs
 
 
