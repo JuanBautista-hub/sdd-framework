@@ -2,7 +2,7 @@
 - Stack: Python (FastAPI) + Angular | Template: demo_existing
 
 ## Session: 
-- Step: none | Last: session-handoff feature completed and committed (2b10bce)
+- Step: none | Last: context-summary feature completed and committed (4f30914)
 - Next: define what to work on
 
 ## Proposals (13 active)
@@ -18,7 +18,7 @@
 - chg-20260613-traceability-validation-ui | approved | frontend (04-frontend-workspace)
 - chg-20260613-pre-implement-check | approved | generator (01), .spec/
 - chg-20260613-session-handoff | approved | .spec/, generator (01)
-- chg-20260613-context-summary | draft | .spec/, generator (01)
+- chg-20260613-context-summary | approved | .spec/, generator (01)
 
 ## Changes (last 3)
 - CHG-20260613-pre-implement-check
