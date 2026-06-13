@@ -14,7 +14,14 @@
   --accent-soft: rgba(2, 132, 199, 0.12);
   --accent-border: rgba(2, 132, 199, 0.28);
   --success: #059669;
+  --success-soft: rgba(5, 150, 105, 0.12);
+  --success-border: rgba(5, 150, 105, 0.28);
   --warning: #d97706;
+  --warning-soft: rgba(217, 119, 6, 0.12);
+  --warning-border: rgba(217, 119, 6, 0.28);
+  --error: #dc2626;
+  --error-soft: rgba(220, 38, 38, 0.12);
+  --error-border: rgba(220, 38, 38, 0.28);
   --editor-bg: #ffffff;
   --code-bg: #f8fafc;
 }
@@ -31,7 +38,14 @@ body.dark {
   --accent-soft: rgba(56, 189, 248, 0.12);
   --accent-border: rgba(56, 189, 248, 0.28);
   --success: #34d399;
+  --success-soft: rgba(52, 211, 153, 0.12);
+  --success-border: rgba(52, 211, 153, 0.28);
   --warning: #fbbf24;
+  --warning-soft: rgba(251, 191, 36, 0.12);
+  --warning-border: rgba(251, 191, 36, 0.28);
+  --error: #f87171;
+  --error-soft: rgba(248, 113, 113, 0.12);
+  --error-border: rgba(248, 113, 113, 0.28);
   --editor-bg: #030712;
   --code-bg: #030712;
 }

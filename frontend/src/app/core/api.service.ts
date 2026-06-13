@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 
-import { GenerateRequest, GenerateResponse, TemplateInfo, WorkspaceFileResponse } from './models';
+import { GenerateRequest, GenerateResponse, TemplateInfo, ValidationResult, WorkspaceFileResponse } from './models';
 
 const API_BASE = '/api';
 
@@ -47,6 +47,16 @@ export class ApiService {
   async getTemplates(): Promise<TemplateInfo[]> {
     const response = await this.safeFetch(`${API_BASE}/templates`);
     if (!response || !response.ok) return [];
+    return response.json();
+  }
+
+  async validate(root: string): Promise<ValidationResult> {
+    const response = await this.safeFetch(`${API_BASE}/validate`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ root }),
+    });
+    if (!response) throw new Error('Backend unavailable');
     return response.json();
   }
 

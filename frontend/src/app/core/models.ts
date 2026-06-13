@@ -52,6 +52,13 @@ export type FrameworkCommand = {
   hint: string;
 };
 
+export type ValidationResult = {
+  status: 'PASS' | 'FAIL';
+  errors: string[];
+  warnings: string[];
+  summary: string;
+};
+
 export type TreeNode = {
   name: string;
   path: string;

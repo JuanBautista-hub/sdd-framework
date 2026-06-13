@@ -4,13 +4,14 @@ import { FormsModule } from '@angular/forms';
 import { ActivatedRoute } from '@angular/router';
 
 import { ApiService } from '../core/api.service';
-import { FrameworkCommand, FrameworkCommandId, TrackingItem, TrackingStatus, TreeNode } from '../core/models';
+import { FrameworkCommand, FrameworkCommandId, TrackingItem, TrackingStatus, TreeNode, ValidationResult } from '../core/models';
 import { CommandPaletteComponent } from '../shared/command-palette.component';
 import { EditorTabComponent } from '../shared/editor-tab.component';
 import { FileTreeComponent } from '../shared/file-tree.component';
 import { MarkdownPreviewComponent } from '../shared/markdown-preview.component';
 import { fileGuide, renderMarkdown } from '../shared/markdown-parser';
 import { TrackingPanelComponent } from '../shared/tracking-panel.component';
+import { ValidationPanelComponent } from '../shared/validation-panel.component';
 
 type WorkspaceViewState = {
   selectedFile: string;
@@ -26,7 +27,7 @@ type WorkspaceScrollState = {
 
 @Component({
   standalone: true,
-  imports: [CommonModule, FormsModule, FileTreeComponent, EditorTabComponent, MarkdownPreviewComponent, CommandPaletteComponent, TrackingPanelComponent],
+  imports: [CommonModule, FormsModule, FileTreeComponent, EditorTabComponent, MarkdownPreviewComponent, CommandPaletteComponent, TrackingPanelComponent, ValidationPanelComponent],
   template: `
     <section class="flex min-h-screen w-full flex-col gap-4 rounded-2xl border border-border bg-surface p-5 text-text" [class.sidebar-collapsed]="sidebarCollapsed">
       <div class="mb-4 flex items-end justify-between gap-4 max-[900px]:flex-col max-[900px]:items-start">
@@ -54,6 +55,8 @@ type WorkspaceScrollState = {
         (runCommand)="runCommand($event)">
       </sdd-command-palette>
 
+      <sdd-validation-panel [result]="validationResult"></sdd-validation-panel>
+
       <div class="workspace-grid grid flex-1 items-stretch gap-4 min-h-[70vh] min-[1200px]:grid-cols-[260px_minmax(0,1fr)]">
         <sdd-file-tree
           [tree]="tree"
@@ -73,6 +76,7 @@ type WorkspaceScrollState = {
 
           <div class="mb-3 flex shrink-0 flex-wrap items-center gap-2">
             <button type="button" class="rounded-full border border-border bg-surface px-3 py-2 text-sm text-text transition hover:border-accent hover:text-accent" (click)="save()">Save</button>
+            <button type="button" class="rounded-full border border-border bg-surface px-3 py-2 text-sm text-text transition hover:border-accent hover:text-accent" (click)="validate()" [disabled]="validating">{{ validating ? 'Validating...' : 'Validate' }}</button>
             <span class="muted text-sm text-muted">{{ guide }}</span>
           </div>
 
@@ -127,6 +131,8 @@ export class WorkspacePageComponent implements OnInit, AfterViewInit, OnDestroy 
   content = '';
   guide = 'Select a file to start editing.';
   selectedCommandId: FrameworkCommandId = '/brief read';
+  validationResult: ValidationResult | null = null;
+  validating = false;
   private saveTimer: number | undefined;
   expandedFolders = new Set<string>();
   sidebarCollapsed = false;
@@ -293,7 +299,7 @@ export class WorkspacePageComponent implements OnInit, AfterViewInit, OnDestroy 
     }
 
     if (commandId === '/verify') {
-      this.guide = 'Verify command: refresh the rendered preview and confirm the result.';
+      this.validate();
       return;
     }
 
@@ -482,6 +488,21 @@ export class WorkspacePageComponent implements OnInit, AfterViewInit, OnDestroy 
       this.guide = `Saved ${this.selectedFile}`;
     } catch {
       this.guide = 'Unable to save file. Check backend and path.';
+    }
+  }
+
+  async validate(): Promise<void> {
+    if (!this.root) return;
+    this.validating = true;
+    this.guide = 'Validating traceability...';
+    try {
+      this.validationResult = await this.api.validate(this.root);
+      this.guide = `Validation ${this.validationResult.status}: ${this.validationResult.summary}`;
+    } catch {
+      this.validationResult = null;
+      this.guide = 'Unable to validate. Check backend and path.';
+    } finally {
+      this.validating = false;
     }
   }
 }
