@@ -95,9 +95,13 @@ export function renderMarkdown(source: string): string {
       flushBlockquote();
       flushList();
       inCodeBlock = false;
-      const langAttr = codeLang ? ` class="language-${escapeHtml(codeLang)}"` : '';
-      const code = escapeHtml(codeContent.join('\n'));
-      blocks.push(`<pre><code${langAttr}>${code}</code></pre>`);
+      if (codeLang === 'mermaid') {
+        blocks.push(`<div class="mermaid">\n${codeContent.join('\n')}\n</div>`);
+      } else {
+        const langAttr = codeLang ? ` class="language-${escapeHtml(codeLang)}"` : '';
+        const code = escapeHtml(codeContent.join('\n'));
+        blocks.push(`<pre><code${langAttr}>${code}</code></pre>`);
+      }
       codeLang = '';
       continue;
     }

@@ -1,4 +1,4 @@
-import { Component, ElementRef, Input, ViewChild } from '@angular/core';
+import { AfterViewChecked, Component, ElementRef, Input, ViewChild } from '@angular/core';
 
 import { renderMarkdown } from './markdown-parser';
 
@@ -41,11 +41,28 @@ import { renderMarkdown } from './markdown-parser';
     .muted { color:var(--muted); }
   `]
 })
-export class MarkdownPreviewComponent {
+export class MarkdownPreviewComponent implements AfterViewChecked {
   @ViewChild('previewPane') previewPane?: ElementRef<HTMLDivElement>;
+  private mermaidPending = false;
 
   @Input() set content(value: string) {
     this.previewHtml = renderMarkdown(value);
+    this.mermaidPending = true;
   }
   previewHtml = '';
+
+  async ngAfterViewChecked(): Promise<void> {
+    if (!this.mermaidPending) return;
+    this.mermaidPending = false;
+    window.setTimeout(async () => {
+      const els = this.previewPane?.nativeElement.querySelectorAll('.mermaid');
+      if (!els || !els.length) return;
+      try {
+        const mermaid = await import('mermaid');
+        mermaid.default.run({ nodes: Array.from(els) as HTMLElement[] });
+      } catch {
+        // Mermaid render failed silently
+      }
+    }, 0);
+  }
 }

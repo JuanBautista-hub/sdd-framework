@@ -39,6 +39,7 @@ Proveer interfaz visual completa para gestionar workspaces SDD.
 * FE-05: Pestañas de archivos deben poder cerrarse individualmente con botón "×"
 * FE-06: Parser Markdown debe soportar sintaxis GFM completa (tablas, links, imágenes, blockquotes, code fence, checklists)
 * FE-07: ApiService debe usar el proxy /api en lugar de URL hardcodeada
+* FE-08: Bloques ```mermaid en Markdown deben renderizar diagramas Mermaid en vivo en el preview
 
 ## Routes
 * / → HomePageComponent
@@ -49,7 +50,7 @@ Proveer interfaz visual completa para gestionar workspaces SDD.
 
 ## Validation Criteria
 * Editor carga y guarda archivos correctamente
-* Preview renderiza Markdown GFM completo (tablas, links, imágenes, blockquotes, code fence, checklists)
+* Preview renderiza Markdown GFM completo (tablas, links, imágenes, blockquotes, code fence, checklists, Mermaid diagrams)
 * Paleta de comandos ejecuta acciones sin errores
 * Pestañas se abren y cierran individualmente
 * ApiService funciona con el proxy /api
