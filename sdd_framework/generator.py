@@ -253,6 +253,7 @@ def _base_files(config: ProjectConfig) -> dict[str, str]:
         ".spec/SDD-README.md": _readme_text(config),
         "copilot-instructions.md": _copilot_instructions_text(),
         ".spec/.ai-core/task-completion-rules.md": _task_completion_rules_text(),
+        ".spec/check-pre-implement.py": _pre_implement_check_text(),
     }
 
     provider = TemplateRegistry.get(template_type)
@@ -1126,6 +1127,14 @@ def write_workspace_file(root: Path, relative_path: str, content: str) -> None:
     path = resolve_workspace_file(root, relative_path)
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(content, encoding="utf-8")
+
+
+def _pre_implement_check_text() -> str:
+    here = Path(__file__).resolve().parent.parent
+    script = here / ".spec" / "check-pre-implement.py"
+    if script.is_file():
+        return script.read_text(encoding="utf-8")
+    return ""
 
 
 def list_workspace_files(root: Path) -> list[str]:
