@@ -254,6 +254,7 @@ def _base_files(config: ProjectConfig) -> dict[str, str]:
         "copilot-instructions.md": _copilot_instructions_text(),
         ".spec/.ai-core/task-completion-rules.md": _task_completion_rules_text(),
         ".spec/check-pre-implement.py": _pre_implement_check_text(),
+        ".spec/current-session.md": _session_state_text(),
     }
 
     provider = TemplateRegistry.get(template_type)
@@ -923,6 +924,9 @@ def _pattern_guidance_text() -> str:
 def _copilot_instructions_text() -> str:
     return (
         "# Copilot Instructions\n\n"
+        "## MANDATORY Read on Every New Chat\n"
+        "1. `.spec/current-session.md` — retomar el estado exacto de la sesion anterior\n"
+        "2. `.spec/SDD-README.md` — source of truth del proyecto\n\n"
         "## Global Rules (MANDATORY)\n"
         "- Source of truth: `.spec/SDD-README.md` — read it first before anything else.\n"
         "- Use SDD framework as single source of truth.\n"
@@ -1135,6 +1139,20 @@ def _pre_implement_check_text() -> str:
     if script.is_file():
         return script.read_text(encoding="utf-8")
     return ""
+
+
+def _session_state_text() -> str:
+    return (
+        "# Current Session\n\n"
+        "> Lee este archivo al inicio de CADA nuevo chat.\n"
+        "> Si esta vacio o dice 'no active session', empieza desde cero.\n\n"
+        "* *Active Change ID*: no active session\n"
+        "* *Workflow step*: none\n"
+        "* *Last action*: none\n"
+        "* *Last commit*: none\n"
+        "* *Next action*: define what to work on\n"
+        "* *Decisions / blockers*: none\n"
+    )
 
 
 def list_workspace_files(root: Path) -> list[str]:

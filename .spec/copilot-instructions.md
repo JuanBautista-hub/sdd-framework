@@ -1,5 +1,9 @@
 # Copilot Instructions
 
+## MANDATORY Read on Every New Chat
+1. `.spec/current-session.md` — retomar el estado exacto de la sesión anterior
+2. `.spec/SDD-README.md` — source of truth del proyecto
+
 ## Global Rules (MANDATORY)
 - Source of truth: `.spec/SDD-README.md` — read it first before anything else.
 - Use SDD framework as single source of truth.
