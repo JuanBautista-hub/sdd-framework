@@ -1,0 +1,6 @@
+{
+  "tools": [
+    "pytest",
+    "ruff check --fix"
+  ]
+}

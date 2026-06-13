@@ -1,0 +1,7 @@
+{
+  "tool": "code-analyzer",
+  "purpose": "run local linters and emit analyzer_errors.log",
+  "outputs": [
+    "analyzer_errors.log"
+  ]
+}
